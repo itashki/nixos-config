@@ -29,6 +29,8 @@
         pkgs = import nixpkgs {
           system = "x86_64-linux";
           config.allowUnfree = true;
+          # Only compile CUDA kernels for this machine's GPU (RTX 5070, sm_120).
+          config.cudaCapabilities = [ "12.0" ];
         };
       };
     in

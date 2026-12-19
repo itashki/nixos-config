@@ -23,5 +23,3 @@
 !/secrets/agenix-rules.nix
 !/secrets/recipients.nix
 
-# Lock file is updated on every input bump; keep it out of the tracked tree.
-/flake.lock
