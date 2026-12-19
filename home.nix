@@ -52,6 +52,9 @@
   home.activation.setKeyboardLayoutSwitch = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     run ${pkgs.kdePackages.kconfig}/bin/kwriteconfig6 --file kxkbrc --group Layout --key ResetOldOptions true
     run ${pkgs.kdePackages.kconfig}/bin/kwriteconfig6 --file kxkbrc --group Layout --key Options grp:caps_toggle,lv3:ralt_switch_multikey
+    # Caps Lock is the only layout switch: drop the Alt+Shift global shortcut.
+    run ${pkgs.kdePackages.kconfig}/bin/kwriteconfig6 --file kglobalshortcutsrc --group "KDE Keyboard Layout Switcher" \
+      --key "Switch to Next Keyboard Layout" "none,Meta+Alt+K,Switch to Next Keyboard Layout"
   '';
 
   # Готовые пакеты сохраняют патчи Nixpkgs; адаптеры для plugins.src не нужны.
