@@ -4,6 +4,7 @@
   pname = "llama-cpp-prism";
   doCheck = false; # fork's test-dfly-fusion does not link with GGML_BACKEND_DL
   version = "prism-b12178-03ec600";
+  npmRoot = "tools/ui"; # nixpkgs 1.1.0 expects ui/apps/chat; the fork keeps the web UI here
   npmDepsHash = "sha256-XLtEZsSFdk+2SyfXzBp8HQ2e27PQPpDCn1YjePU1/9w=";
   src = pkgs.fetchFromGitHub {
     owner = "PrismML-Eng";
