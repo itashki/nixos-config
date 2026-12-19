@@ -48,6 +48,12 @@
     run ${pkgs.kdePackages.kconfig}/bin/kwriteconfig6 --file kdeglobals --group General --key TerminalService com.mitchellh.ghostty.desktop
   '';
 
+  # Plasma ignores services.xserver.xkb.options and reads kxkbrc instead.
+  home.activation.setKeyboardLayoutSwitch = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    run ${pkgs.kdePackages.kconfig}/bin/kwriteconfig6 --file kxkbrc --group Layout --key ResetOldOptions true
+    run ${pkgs.kdePackages.kconfig}/bin/kwriteconfig6 --file kxkbrc --group Layout --key Options grp:caps_toggle,lv3:ralt_switch_multikey
+  '';
+
   # Готовые пакеты сохраняют патчи Nixpkgs; адаптеры для plugins.src не нужны.
   home.packages = with pkgs.fishPlugins; [
     pkgs.fira-code
